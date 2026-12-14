@@ -124,7 +124,7 @@ const albums = [
     ],
     "hidden": {
       "name": "rockstar",
-      "local": "assets/rockstar.mp3",
+      "local": "songs1/rockstar.mp3",
       "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/72/60/5c726073-c7ec-e8c1-7664-0129971ea038/mzaf_6825988688084692881.plus.aac.p.m4a",
       "link": "https://music.apple.com/us/album/rockstar/6825812419?i=6825812420&uo=4"
     }
