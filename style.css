@@ -26,8 +26,8 @@ main {height:100dvh; overflow:hidden; isolation:isolate}
 .field {mask-image:linear-gradient(to bottom,transparent,#000 22%),linear-gradient(to right,transparent,#000 24%);mask-composite:intersect; transform-origin:100% 100%}
 #film {transform:scale(1.095); transform-origin:52% 43%; object-position:50% center}
 [data-scene="intro"] #film {transform:scale(1); transition:transform .65s var(--ease)}
-[data-scene="shop"] #film {opacity:0;transition:opacity .35s}
-[data-scene="shop"] .field {animation:drift 5s var(--ease) both}
+[data-scene="player"] #film {opacity:0;transition:opacity .35s}
+[data-scene="player"] .field {animation:drift 5s var(--ease) both}
 @keyframes drift {
   from {transform:translate(0,0); filter:brightness(1)}
   55% {transform:translate(5%,19%) scale(.91);filter:blur(4px) brightness(.83)}
@@ -39,13 +39,9 @@ header button::before {content:"";position:absolute;inset:0 -8px}
 header button::after, #nextDisc::after {content:"";position:absolute;left:0;right:0;top:calc(50% + .65em);height:1px;background:white;transform-origin:left;transform:scaleX(0);transition:.28s var(--ease)}
 header button:hover::after,#nextDisc:hover::after {transform:scaleX(1)}
 #home {left:var(--pad)}
-#discs {left:50.6%}
-#shipping {left:66.7%}
-#bag {right:var(--pad)}
-[data-scene="shop"] #discs {left:58.625%}
-[data-scene="shop"] #shipping {left:74.7%}
+#discs {right:var(--pad)}
 [data-scene="intro"] header {visibility:hidden}
-[data-scene="shop"] header {animation:appear .45s both}
+[data-scene="player"] header {animation:appear .45s both}
 .mark {position:absolute;mix-blend-mode:screen; height:auto}
 .hel {left:2%;bottom:3.55%;width:min(35vw,66dvh)}
 .w3zz {right:1.75%;top:max(6.88%,50px);width:min(37vw,76dvh);filter:blur(.12vw)}
@@ -81,7 +77,7 @@ canvas.mark {image-rendering:pixelated}
 #name {width:min(48.25vw,90dvh);right:1.75%;top:max(6.22%,52px);filter:brightness(1.16)}
 #name.second {width:min(51vw,94dvh)}
 #rotor[data-album="1"] .orbit {animation-delay:-16s}
-#tracks,#purchase,#controls {position:absolute;left:58.625%;right:2.5%}
+#tracks,#albumInfo,#controls {position:absolute;left:58.625%;right:2.5%}
 #tracks {top:35.8%;display:flex;flex-direction:column;align-items:flex-start;line-height:1.03}
 #catalog #tracks {flex-direction:row;flex-wrap:wrap;gap:.16em .55em;font-size:min(1.58vw,3.2dvh);line-height:1.13;top:31%}
 #tracks button {white-space:nowrap;transition:opacity .28s, filter .28s;text-shadow:0 1px 5px #0003}
@@ -95,7 +91,7 @@ canvas.mark {image-rendering:pixelated}
 @media(max-width:700px){
   #musician {grid-template-columns:auto;gap:.25em;transform:translateY(-.55em);font-size:min(3.35vw,13px)}
 }
-[data-scene="shop"] #musician {display:none}
+[data-scene="player"] #musician {display:none}
 #listen {left:58.625%;bottom:10%;font-size:clamp(12px,.94vw,18px)}
 #listen button:hover,#musician a:hover {text-decoration:underline}
 #listen button {padding:4px 0;margin:-4px 0}
@@ -111,16 +107,14 @@ sup {vertical-align:top;display:inline-block;font-size:.385em;letter-spacing:0;m
   #tracks:has(button:hover) button:not(:hover) {filter:blur(3px);opacity:.55}
 }
 #tracks:has(:focus-visible) button:not(:focus-visible) {opacity:.55}
-#purchase {bottom:14.25%; width:max(30.85vw,300px); max-width:38vw;display:flex;gap:4%}
+#albumInfo {bottom:14.25%; width:max(30.85vw,300px); max-width:38vw;display:flex;align-items:center;gap:4%}
 #cover {width:22.3%; flex:none;perspective:400px}
 #cover img {width:100%;aspect-ratio:1.12;object-fit:cover;border:1px solid #fff6;border-left:7px solid #1b1b1b;transition:transform .4s var(--ease)}
 #cover:hover img {transform:rotateY(-30deg)}
-#product {display:flex;flex-direction:column;flex:1;justify-content:space-between}
 #artist {line-height:1;font-size:min(1.65vw,3.1dvh)}
-#add,.primary {display:flex;align-items:center;justify-content:space-between;background:#fff;color:#111; border-radius:3px;transition:background .3s,transform .3s;min-height:40px}
-#add {padding:0 5%;font-size:clamp(16px,1.22vw,30px);letter-spacing:-.035em;height:54%}
-#add:hover,.primary:hover {background:#e2e6e2}
-#add:active,.primary:active {transform:scale(.98)}
+.primary {display:flex;align-items:center;justify-content:space-between;background:#fff;color:#111; border-radius:3px;transition:background .3s,transform .3s;min-height:40px}
+.primary:hover {background:#e2e6e2}
+.primary:active {transform:scale(.98)}
 #controls {bottom:max(5%,26px);transform:translateY(50%);display:flex;align-items:center;gap:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 #controls button {display:grid;place-items:center;min-height:42px;width:max(2.65vw,34px);touch-action:none;user-select:none;-webkit-touch-callout:none}
 #controls button img {width:1.52em;transition:transform .2s}
@@ -132,26 +126,24 @@ sup {vertical-align:top;display:inline-block;font-size:.385em;letter-spacing:0;m
 #seek::-moz-range-thumb {background:white;width:7px;height:7px;border:0}
 #time {min-width:2.2em}
 #now {margin-left:.95em;overflow:hidden;text-overflow:ellipsis}
-#tracks,#purchase,#controls {animation:appear .45s .14s both}
+#tracks,#albumInfo,#controls {animation:appear .45s .14s both}
 @keyframes appear {from {opacity:0;filter:blur(6px)} to{opacity:1;filter:none}}
 dialog {color:white;background:#20251feb;backdrop-filter:blur(24px);width:min(480px,100%);height:100dvh;max-height:100dvh;max-width:100%;margin:0 0 0 auto;padding:0;border:none;font-size:18px}
 dialog[open] {animation:open .4s var(--ease)}
 dialog::backdrop {background:#1116;backdrop-filter:blur(5px)}
 @keyframes open {from{transform:translateX(100%)}}
 .sheet {display:flex;flex-direction:column;min-height:100%;padding:24px 28px 32px}
-.topline,.total,.line,.counter {display:flex;align-items:center;justify-content:space-between}
+.topline,.line {display:flex;align-items:center;justify-content:space-between}
 .topline {padding-bottom:32px;font-size:32px;letter-spacing:-.055em}
-#close,.counter button {width:40px;height:40px;display:grid;place-items:center}
+#close {width:40px;height:40px;display:grid;place-items:center}
 #close img {width:26px}
 #content {display:flex;flex-direction:column;flex:1}
-.line,.total {width:100%;text-align:left;border-top:1px solid #fff4;padding:22px 0;gap:15px;line-height:1.12}
+.line {width:100%;text-align:left;border-top:1px solid #fff4;padding:22px 0;gap:15px;line-height:1.12}
 .line>img:first-child {width:23%}
 .line span {flex:1}
 small {display:block;font-size:14px;opacity:.72;margin-top:6px;letter-spacing:-.01em}
 .line>img:last-child {width:22px;transition:transform .3s}
 .line:hover>img:last-child {transform:translateX(5px)}
-.counter {margin:4px 0 -12px -12px;width:104px}
-.total {margin-top:auto}
 .primary {width:100%;padding:16px;justify-content:center;margin-top:20px}
 .sheet p {line-height:1.32;margin-bottom:1em}
 .sheet h3 {font-weight:400;font-size:24px;margin:20px 0 12px}
@@ -162,7 +154,7 @@ small {display:block;font-size:14px;opacity:.72;margin-top:6px;letter-spacing:-.
   #controls {font-size:clamp(11px,1.32vw,14px)}
   #controls button {width:3.1vw}
   #seek {margin:0 .7em;flex-basis:6vw}
-  #purchase {width:36vw}
+  #albumInfo {width:36vw}
 }
 @media (max-aspect-ratio: 11/10), (max-width:700px) and (orientation:portrait) {
   :root {--disc:min(72vw,36dvh);--pad:5vw;--small:clamp(14px,2.2vw,18px);--text:clamp(20px,4vw,27px)}
@@ -175,21 +167,17 @@ small {display:block;font-size:14px;opacity:.72;margin-top:6px;letter-spacing:-.
   .hint {top:auto;bottom:32%;left:auto;right:var(--pad);font-size:clamp(17px,3.8vw,25px)}
   #start {left:auto;right:var(--pad);bottom:3.6%}
   header {top:max(4%,28px)}
-  #discs,[data-scene="shop"] #discs {left:34%}
-  #shipping,[data-scene="shop"] #shipping {left:56%}
   #stage {top:28.2%;left:50%}
   #name,#name.second {right:5%;top:49%;width:min(90vw,39dvh)}
-  #tracks,#purchase,#controls {left:var(--pad);right:var(--pad)}
+  #tracks,#albumInfo,#controls {left:var(--pad);right:var(--pad)}
   #catalog #tracks {top:59.5%;font-size:min(3.9vw,2.45dvh);line-height:1.15}
   #listen {left:var(--pad);bottom:9.3%;font-size:clamp(11px,3vw,16px)}
-  #catalog #purchase {bottom:13.6%;height:min(17vw,8.5dvh)}
+  #catalog #albumInfo {bottom:13.6%;height:min(17vw,8.5dvh)}
   #status:not(:empty) {bottom:46%;left:50%;width:90vw;max-width:none}
-  .row:first-child {margin-left:2em}
-  #purchase {bottom:max(10.6%,64px);max-width:unset;width:auto;height:min(17vw,9.3dvh)}
+  #albumInfo {bottom:max(10.6%,64px);max-width:unset;width:auto;height:min(17vw,9.3dvh)}
   #cover {width:auto;height:100%}
   #cover img {height:100%;width:auto}
   #artist {font-size:min(4.5vw,2.75dvh)}
-  #add {min-height:0;height:57%;font-size:16px}
   #controls {font-size:clamp(12px,2.85vw,16px);bottom:max(4.4%,28px)}
   #controls button {width:max(32px,7vw);flex-shrink:0}
   #controls button img {width:1.6em}
@@ -199,13 +187,12 @@ small {display:block;font-size:14px;opacity:.72;margin-top:6px;letter-spacing:-.
 }
 @media (max-height:540px) and (orientation:landscape) {
   #listen {bottom:11.5%;font-size:10px}
-  #catalog #purchase {bottom:16%}
+  #catalog #albumInfo {bottom:16%}
   :root {--text:1.8vw;--small:12px}
   header {top:20px}
   #name,#name.second,.w3zz {top:9%}
   #tracks {top:36%;font-size:1.72vw}
-  #purchase {width:30vw;bottom:15%}
-  #add {min-height:0;font-size:13px}
+  #albumInfo {width:30vw;bottom:15%}
   #controls {bottom:6%;font-size:10px;left:55%}
   #controls button {width:3.5vw}
   #start {min-height:38px;bottom:1%}

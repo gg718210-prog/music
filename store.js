@@ -8,13 +8,6 @@ const number = i => String(i+1).padStart(2,'0')
 const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')
 let current = 0, track = 0, flipped = false, timer, startTimer, wheelTime = 0
 const pauseIcon = $('play').querySelector('img')
-const bag = albums.map(()=>0)
-const bagCount = ()=>bag.reduce((sum,n)=>sum+n,0)
-try {
-  const saved = JSON.parse(localStorage.getItem('helw3zz-3g0th2002-bag'))
-  bag.forEach((_,i) => {if (Number.isSafeInteger(saved?.[i]) && saved[i]>0) bag[i]=saved[i]})
-} catch {}
-$('count').textContent = bagCount()
 
 // Temporarily render the lettering on a coarse grid during scene changes.
 function dissolve(img,enter,duration) {
@@ -45,26 +38,26 @@ function enter() {
   if (scene()!=='home') return
   document.body.dataset.scene='intro'
   $('landing').inert=true
-  if (reduced.matches) return shop(0)
+  if (reduced.matches) return player(0)
   document.querySelectorAll('#landing .mark').forEach(img=>dissolve(img,false,300))
   sound.prepare()
   startTimer = setTimeout(()=>{
-    film.play().catch(()=>shop(0))
+    film.play().catch(()=>player(0))
   },220)
-  timer=setTimeout(()=>shop(0),2900)
+  timer=setTimeout(()=>player(0),2900)
 }
-function shop(index) {
+function player(index) {
   clearTimeout(timer)
   clearTimeout(startTimer)
   film.pause()
   $('landing').hidden=true
   $('home').hidden=false
   $('catalog').hidden=false
-  document.body.dataset.scene='shop'
+  document.body.dataset.scene='player'
   loadDisc(index)
   $('flip').focus({preventScroll:true})
 }
-film.onended = () => {if(scene()==='intro') shop(0)}
+film.onended = () => {if(scene()==='intro') player(0)}
 $('start').onclick=enter
 $('home').onclick=()=>{
   sound.reset()
@@ -137,7 +130,7 @@ function loadDisc(index) {
 }
 function changeDisc(index=current+1) {
   index=(index+albums.length)%albums.length
-  if (scene()!=='shop') return shop(index)
+  if (scene()!=='player') return player(index)
   if (index===current) return
   const prev=$('flip').cloneNode(true)
   prev.inert=true
@@ -195,7 +188,7 @@ disc.onpointerup=e=>{
 }
 disc.onclick=e=>{if(!didDrag||!e.detail)spinDisc()}
 window.addEventListener('wheel',e=>{
-  if(scene()!=='shop'||dialog.open||Math.abs(e.deltaY)<20||e.ctrlKey)return
+  if(scene()!=='player'||dialog.open||Math.abs(e.deltaY)<20||e.ctrlKey)return
   const now=performance.now()
   if(now-wheelTime>850) changeDisc(current+Math.sign(e.deltaY))
   wheelTime=now
@@ -268,50 +261,17 @@ function sheet(title,html) {
 $('close').onclick=()=>dialog.close()
 dialog.addEventListener('close',()=>{if(!dialog.open) $('content').replaceChildren()})
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-$('shipping').onclick=()=>sheet('Shipping',
-  '<p>This fan-made collection features music by 3g0th2002, whatsaheart, Пошлая Молли and Lil Peep. The CD designs and prices are illustrative.</p><h3>Delivery</h3><p>This is a demo store. You can save discs in your bag on this device. Orders, payments and shipping are unavailable.</p>')
 $('discs').onclick=()=>{
   sheet('Discs', albums.map((album,i)=>
     '<button class="line"><img src="'+album.art+'" alt=""><span>'+album.name+
     '<small>'+album.artist+' · '+album.duration+'</small></span><img src="assets/icons/arrow-right.svg" alt=""></button>').join(''))
   $('content').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{dialog.close();changeDisc(i)})
 }
-function update(i,step) {
-  bag[i]=Math.max(0,bag[i]+step)
-  try {localStorage.setItem('helw3zz-3g0th2002-bag',JSON.stringify(bag))} catch {}
-  $('count').textContent=bagCount()
-  renderBag()
-}
-function renderBag() {
-  const qty=bagCount()
-  const items=albums.map((a,i)=>bag[i]? `
-    <div class="line">
-      <img src="${a.art}" alt="">
-      <span>${a.name}<small>${a.artist}</small>
-        <span class="counter">
-          <button data-id="${i}" data-step="-1" aria-label="Remove one ${a.name}"><img src="assets/icons/minus.svg" alt=""></button>
-          ${bag[i]}
-          <button data-id="${i}" data-step="1" aria-label="Add one ${a.name}"><img src="assets/icons/plus.svg" alt=""></button>
-        </span>
-      </span>
-      €${bag[i]*38}
-    </div>`:'').join('')
-  sheet('Bag '+qty,(qty?items+'<div class="total">Subtotal <span>€'+qty*38+'</span></div><small>Demo store. Checkout is unavailable.</small>':'<p>Your bag is empty.</p>')+
-    '<button class="primary">'+(qty?'Continue browsing':'Browse discs')+'</button>')
-  $('content').querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{
-    update(+btn.dataset.id,+btn.dataset.step)
-    const replacement=$('content').querySelector('[aria-label="'+btn.getAttribute('aria-label')+'"]')
-    ;(replacement||$('close')).focus()
-  })
-  $('content').querySelector('.primary').onclick=()=>{dialog.close();if(!qty)$('discs').click()}
-}
-$('add').onclick=()=>update(current,1)
-$('bag').onclick=renderBag
 window.addEventListener('keydown',e=>{
   if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
-  if(scene()==='intro' && e.key==='Escape') return shop(0)
+  if(scene()==='intro' && e.key==='Escape') return player(0)
   if(scene()==='home' && e.code==='Space' && e.target===document.body) {e.preventDefault();enter();return}
-  if(scene()!=='shop'||e.target===$('seek'))return
+  if(scene()!=='player'||e.target===$('seek'))return
   if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
   if(e.key==='ArrowRight')$('next').click()
   if(e.key==='ArrowLeft')$('prev').click()
