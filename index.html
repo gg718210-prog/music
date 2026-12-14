@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#262f27">
+  <title>helw3zz • 3g0th2002, whatsaheart, Пошлая Молли &amp; Lil Peep</title>
+  <link rel="icon" href="assets/silver.webp">
+  <link rel="preload" href="assets/start.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="albums.js"></script>
+  <script defer src="whatsaheart.js"></script>
+  <script defer src="molly-peep.js"></script>
+  <script defer src="nargizell.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body data-scene="home">
+  <main>
+    <div class="scenery" aria-hidden="true">
+      <div class="grass"></div>
+      <img class="field" src="assets/field.webp" alt="">
+      <video id="film" playsinline muted preload="auto" poster="assets/start.webp" src="assets/intro.mp4"></video>
+    </div>
+    <header>
+      <div id="musician">
+        <a href="https://music.apple.com/us/artist/3g0th2002/1773266168" target="_blank" rel="noopener">3g0th2002</a>
+        <a href="https://music.apple.com/us/artist/whatsaheart/1665337362" target="_blank" rel="noopener">whatsaheart</a>
+        <a href="https://music.apple.com/us/artist/1212756868" target="_blank" rel="noopener">Пошлая Молли</a>
+        <a href="https://music.apple.com/us/artist/1077454941" target="_blank" rel="noopener">Lil Peep</a>
+      </div>
+      <button id="home" hidden aria-label="helw3zz home">helw3zz</button>
+      <button id="discs" aria-haspopup="dialog">Discs</button>
+      <button id="shipping" aria-haspopup="dialog">Shipping</button>
+      <button id="bag" aria-haspopup="dialog">Bag <span id="count">0</span></button>
+    </header>
+    <section id="landing">
+      <h1 aria-label="helw3zz">
+        <img class="mark hel" src="assets/hel.svg" alt="hel">
+        <img class="mark w3zz" src="assets/w3zz.svg" alt="w3zz">
+      </h1>
+      <p class="hint">Some CDs<br>hide a song before<br>track 01. You have to<br>hold rewind to find it.</p>
+      <button id="start"><img src="assets/icons/play.svg" alt="">Press play</button>
+    </section>
+    <section id="catalog" hidden aria-label="Disc player">
+      <div id="stage">
+        <button id="flip" aria-label="Spin disc" title="Spin disc · Drag sideways to flip">
+          <span id="rotor">
+            <span class="side front"></span>
+            <span class="side back"></span>
+            <svg class="orbit" viewBox="0 0 800 800" aria-hidden="true">
+              <defs>
+                <path id="arc" d="M 40,400 A 360,360 0 1,1 760,400 A 360,360 0 1,1 40,400"/>
+                <path id="arc2" d="M 40,400 A 360,360 0 1,0 760,400 A 360,360 0 1,0 40,400"/>
+              </defs>
+              <text><textPath id="edition" href="#arc" startOffset="3%"></textPath></text>
+              <text><textPath id="duration" href="#arc2" startOffset="34%"></textPath></text>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <h2 aria-live="polite"><img id="name" class="mark" src="assets/young.svg" alt="YOUNG and BROKEN"></h2>
+      <div id="tracks" aria-label="Tracks" role="group"></div>
+      <div id="cloud" hidden></div>
+      <div id="purchase">
+        <button id="cover" title="Next disc" aria-label="Next disc"><img src="assets/1895972995.jpg" alt=""></button>
+        <div id="product">
+          <div id="artist"></div>
+          <button id="add"><span>Add to bag</span><span>€38</span></button>
+        </div>
+      </div>
+      <div id="listen"><span id="source"></span> · <span id="apple"><button id="stream" aria-haspopup="dialog">Apple Music</button> · </span><button id="files" aria-haspopup="dialog">My files</button></div>
+      <div id="controls" role="group" aria-label="Playback">
+        <button id="nextDisc" title="Next disc">Disc 1 of 8</button>
+        <button id="prev" aria-label="Previous track" title="Previous track · Hold to rewind"><img src="assets/icons/skip-back.svg" alt=""></button>
+        <button id="play" aria-label="Play"><img src="assets/icons/play.svg" alt=""></button>
+        <button id="next" aria-label="Next track" title="Next track"><img src="assets/icons/skip-forward.svg" alt=""></button>
+        <input id="seek" aria-label="Playback position" type="range" min="0" max="240" value="0" step="0.1">
+        <span id="time">0:00</span>
+        <span id="now" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="sheet">
+      <div class="topline"><h2 id="heading"></h2><button id="close" aria-label="Close" autofocus><img src="assets/icons/x.svg" alt=""></button></div>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <div id="status" role="status"></div>
+</body>
+</html>
