@@ -12,6 +12,7 @@
   <script defer src="whatsaheart.js"></script>
   <script defer src="molly-peep.js"></script>
   <script defer src="nargizell.js"></script>
+  <script defer src="viperr.js"></script>
   <script defer src="player.js"></script>
   <script defer src="store.js"></script>
   <script defer src="library.js"></script>
@@ -29,6 +30,7 @@
         <a href="https://music.apple.com/us/artist/whatsaheart/1665337362" target="_blank" rel="noopener">whatsaheart</a>
         <a href="https://music.apple.com/us/artist/1212756868" target="_blank" rel="noopener">Пошлая Молли</a>
         <a href="https://music.apple.com/us/artist/1077454941" target="_blank" rel="noopener">Lil Peep</a>
+        <a href="https://soundcloud.com/kaiangel-9mice" target="_blank" rel="noopener">Kai Angel &amp; 9mice</a>
       </div>
       <button id="home" hidden aria-label="helw3zz home">helw3zz</button>
       <button id="discs" aria-haspopup="dialog">Discs</button>
@@ -67,10 +69,16 @@
       </div>
       <div id="listen"><span id="source"></span> · <span id="apple"><button id="stream" aria-haspopup="dialog">Apple Music</button> · </span><button id="files" aria-haspopup="dialog">My files</button></div>
       <div id="controls" role="group" aria-label="Playback">
-        <button id="nextDisc" title="Next disc">Disc 1 of 9</button>
+        <button id="nextDisc" title="Next disc">Disc 1 of 12</button>
         <button id="prev" aria-label="Previous track" title="Previous track · Hold to rewind"><img src="assets/icons/skip-back.svg" alt=""></button>
         <button id="play" aria-label="Play"><img src="assets/icons/play.svg" alt=""></button>
         <button id="next" aria-label="Next track" title="Next track"><img src="assets/icons/skip-forward.svg" alt=""></button>
+        <button id="repeat" aria-label="Repeat off" title="Repeat off">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 13V9a4 4 0 0 1 4-4h13m-3-3 3 3-3 3M21 11v4a4 4 0 0 1-4 4H4m3 3-3-3 3-3"/>
+          </svg>
+          <span aria-hidden="true"></span>
+        </button>
         <input id="seek" aria-label="Playback position" type="range" min="0" max="240" value="0" step="0.1">
         <span id="time">0:00</span>
         <span id="now" aria-live="polite"></span>

@@ -114,6 +114,7 @@ function loadDisc(index) {
   if(!reduced.matches) $('cover').animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],{duration:480})
   $('nextDisc').textContent='Disc '+(index+1)+' of '+albums.length
   $('tracks').replaceChildren()
+  $('tracks').scrollTop=0
   for (const [i,song] of data.tracks.entries()) {
     const button=document.createElement('button')
     const index=document.createElement('sup')
@@ -188,6 +189,7 @@ disc.onpointerup=e=>{
 }
 disc.onclick=e=>{if(!didDrag||!e.detail)spinDisc()}
 window.addEventListener('wheel',e=>{
+  if($('tracks').contains(e.target) && $('tracks').scrollHeight>$('tracks').clientHeight)return
   if(scene()!=='player'||dialog.open||Math.abs(e.deltaY)<20||e.ctrlKey)return
   const now=performance.now()
   if(now-wheelTime>850) changeDisc(current+Math.sign(e.deltaY))
@@ -200,6 +202,7 @@ function playbackError() {
 }
 function playAudio() {
   $('status').textContent=''
+  if(!sound.song) sound.choose(activeSong())
   if(sound.error) sound.load()
   sound.play().catch(err=>{
     if(err.name==='NotAllowedError') $('status').textContent='Press play to listen.'
@@ -209,10 +212,17 @@ function playAudio() {
 function select(i) {
   track=i
   const song=activeSong()
+  if(repeatMode==='once' && sound.song!==song) setRepeat('off')
   $('now').textContent=number(i)+' '+song.name
   $('now').title=song.name
   $('tracks').querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-current',String(i===j)))
   sound.choose(song)
+  const list=$('tracks'), selected=list.children[i]
+  if(selected && list.scrollHeight>list.clientHeight) {
+    if(selected.offsetTop<list.scrollTop) list.scrollTop=selected.offsetTop
+    else if(selected.offsetTop+selected.offsetHeight>list.scrollTop+list.clientHeight)
+      list.scrollTop=selected.offsetTop+selected.offsetHeight-list.clientHeight
+  }
   playAudio()
   refresh()
 }
@@ -235,7 +245,27 @@ sound.ontimeupdate=sound.onloadedmetadata=sound.onplay=sound.onpause=refresh
 sound.onerror=playbackError
 sound.onplaying=()=>{$('status').textContent=''}
 $('play').onclick=()=>sound.paused?playAudio():sound.pause()
-$('next').onclick=sound.onended=()=>select((track+1)%albums[current].tracks.length)
+let repeatMode
+function setRepeat(mode) {
+  repeatMode=mode
+  const button=$('repeat')
+  button.dataset.mode=mode
+  button.querySelector('span').textContent={off:'',once:'1',loop:'∞'}[mode]
+  button.title={off:'Repeat off',once:'Repeat once',loop:'Repeat indefinitely'}[mode]
+  button.setAttribute('aria-label',button.title)
+}
+setRepeat('off')
+$('repeat').onclick=()=>setRepeat({off:'once',once:'loop',loop:'off'}[repeatMode])
+function nextTrack() {
+  select((track+1)%albums[current].tracks.length)
+}
+$('next').onclick=nextTrack
+sound.onended=()=>{
+  if(repeatMode==='off') return nextTrack()
+  if(repeatMode==='once') setRepeat('off')
+  sound.currentTime=0
+  playAudio()
+}
 let hold, held=false
 function rewind() {
   held=false

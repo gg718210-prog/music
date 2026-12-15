@@ -76,6 +76,12 @@ class DiscPlayer {
     const fallback=()=>{
       if(!active())return
       const play=this.requested
+      if(!song.src) {
+        this.reset()
+        $('source').textContent='SoundCloud'
+        this.onerror?.()
+        return
+      }
       this.reset()
       this.song=song
       $('source').textContent='30s preview'

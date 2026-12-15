@@ -120,6 +120,12 @@ sup {vertical-align:top;display:inline-block;font-size:.385em;letter-spacing:0;m
 #controls button img {width:1.52em;transition:transform .2s}
 #controls button:hover img {transform:scale(1.14)}
 #controls #nextDisc {width:auto;margin-right:.47em}
+#repeat svg,#repeat span {grid-area:1/1}
+#repeat svg {width:1.6em;transition:transform .2s,opacity .2s}
+#repeat[data-mode="off"] svg {opacity:.65}
+#repeat:hover svg {transform:scale(1.1);opacity:1}
+#repeat span {font:bold .78em/1 Arial,sans-serif}
+#repeat[data-mode="loop"] span {font-size:1.05em}
 #seek {appearance:none;width:8vw; flex:0 1 8vw;min-width:32px;height:40px;margin:0 1.1em 0 .58em; background:linear-gradient(90deg,white var(--progress,0%),#fff6 0) center / 100% 3px no-repeat}
 #seek::-webkit-slider-thumb {appearance:none;background:white;width:9px;height:9px;border-radius:50%;opacity:0}
 #seek:hover::-webkit-slider-thumb,#seek:focus-visible::-webkit-slider-thumb {opacity:1}
@@ -229,3 +235,19 @@ small {display:block;font-size:14px;opacity:.72;margin-top:6px;letter-spacing:-.
   *,*::before,*::after {animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 [data-album="8"] .front {background-size:90% auto;background-position:50% -51%;background-repeat:no-repeat;background-color:#01010a}
+#catalog:is([data-release="heavy-metal2"],[data-release="shh"]) #tracks {
+  max-height:34dvh;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding-bottom:.25em
+}
+#catalog:is([data-release="heavy-metal2"],[data-release="shh"]) #tracks button {
+  max-width:100%;white-space:normal;text-align:left
+}
+@media (min-height:691px) and (min-aspect-ratio:1101/1000) {
+  #catalog:is([data-release="heavy-metal2"],[data-release="shh"]):has(#cloud:not([hidden])) #tracks {max-height:17dvh;font-size:min(1.3vw,2.25dvh)}
+}
+@media (max-aspect-ratio:11/10) {
+  #catalog:is([data-release="heavy-metal2"],[data-release="shh"]) #tracks {max-height:17dvh}
+  #catalog:is([data-release="heavy-metal2"],[data-release="shh"]):has(#cloud:not([hidden])) #tracks {max-height:calc(25dvh - 130px);font-size:min(3.6vw,2.1dvh)}
+}
+@media (max-aspect-ratio:11/10) and (max-height:815px) {
+  #catalog:is([data-release="heavy-metal2"],[data-release="shh"]):has(#cloud:not([hidden])) #tracks {max-height:max(4dvh,calc(30dvh - 118px))}
+}

@@ -4,6 +4,8 @@
 
 ## Воспроизведение
 
+Диски 10–12 загружаются с общей страницы Kai Angel и 9mice на SoundCloud. В файле viperr.js собраны [HEAVY METAL 2](https://soundcloud.com/kaiangel-9mice/sets/heavy-metal-2-tyazhelyj-metall), [HEAVY METAL](https://soundcloud.com/kaiangel-9mice/sets/heavy-metal) и сольный альбом Kai Angel [Shh...](https://soundcloud.com/kaiangel-9mice/sets/shh). Для этих дисков нужны интернет и доступ к виджету SoundCloud, либо свои записи в My files.
+
 Девятый диск «for nargizell» содержит девять песен whatsaheart. Они играют без интернета прямо из папки songs1. Сохраните её рядом с index.html и не меняйте имена MP3. Список песен находится в nargizell.js.
 
 Основной источник музыки на сайте — встроенный виджет SoundCloud. Плеер helw3zz управляет им через [Widget API](https://developers.soundcloud.com/docs/api/html5-widget). Если браузер блокирует автозапуск, нажмите кнопку воспроизведения в виджете.
